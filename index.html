@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NomadPath - Study Abroad for Mongolian Students</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#fffaf5;color:#22254b}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;background:white;position:sticky;top:0;z-index:99}
+.logo{font:900 30px Outfit;color:#655cff}
+.logo span{color:#ff88ae}
+.nav-links{display:flex;gap:25px;align-items:center;font-size:14px;font-weight:700}
+.nav-links a:hover{color:#655cff}
+.nav-btn{background:#655cff;color:white!important;padding:12px 20px;border-radius:30px}
+.menu{display:none;border:0;background:none;font-size:25px}
+
+.hero{padding:90px 7%;background:linear-gradient(120deg,#e9e9ff,#fff0f5,#fff6dc);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.tag{display:inline-block;background:white;color:#655cff;padding:10px 17px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:25px}
+.hero h1{font:900 clamp(45px,6vw,75px)/1.05 Outfit;letter-spacing:-3px;margin-bottom:25px}
+.hero h1 span{color:#655cff}
+.hero p{color:#777b98;line-height:1.8;font-size:17px;margin-bottom:30px;max-width:490px}
+.btn{display:inline-block;background:#655cff;color:white;padding:16px 25px;border-radius:13px;font-weight:800}
+.btn:hover{background:#8b75ed;transform:translateY(-3px)}
+.btn-light{background:white;color:#22254b;margin-left:10px}
+.art{display:flex;align-items:center;justify-content:center;position:relative;min-height:350px}
+.circle{width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,#8b81ff,#ff9ec2);display:grid;place-items:center;font-size:125px;box-shadow:0 25px 60px #7061cf40;animation:float 4s infinite}
+@keyframes float{50%{transform:translateY(-15px)}}
+.float{position:absolute;background:white;padding:17px;border-radius:15px;box-shadow:0 10px 30px #22254b20;font-size:13px;font-weight:800}
+.one{top:20px;right:0}.two{bottom:20px;left:0}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:35px 7%;background:white}
+.stat{text-align:center}.stat h2{font:800 38px Outfit;color:#655cff}.stat p{color:#777b98;font-size:13px}
+
+section{padding:85px 7%}
+.heading{text-align:center;max-width:650px;margin:0 auto 45px}
+.heading h2{font:800 40px Outfit;margin-bottom:13px}
+.heading p{color:#777b98;line-height:1.7}
+
+.countries{background:white}
+.country-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.country{padding:27px;border-radius:22px;min-height:190px;transition:.3s}
+.country:hover{transform:translateY(-7px);box-shadow:0 15px 30px #22254b15}
+.emoji{font-size:40px;margin-bottom:15px}
+.country h3{font:700 21px Outfit;margin-bottom:8px}
+.country p{color:#777b98;font-size:13px;line-height:1.6}
+.c1{background:#e9eaff}.c2{background:#ffebf2}.c3{background:#e3f8ee}.c4{background:#fff1d8}
+.c5{background:#f0eaff}.c6{background:#e3f4ff}.c7{background:#ffe9e0}.c8{background:#edf2df}
+
+.scholarships{background:#f0edff}
+.scholarship-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scholarship{background:white;padding:28px;border-radius:22px;transition:.3s}
+.scholarship:hover{transform:translateY(-5px)}
+.scholarship h3{font:700 21px Outfit;margin-bottom:12px}
+.scholarship p{color:#777b98;font-size:13px;line-height:1.7;margin-bottom:20px}
+.scholarship a{color:#655cff;font-weight:800;font-size:13px}
+
+.roadmap{background:white}
+.steps{max-width:750px;margin:auto}
+.step{display:flex;gap:23px;margin-bottom:30px}
+.number{min-width:48px;height:48px;background:#655cff;color:white;display:grid;place-items:center;border-radius:15px;font-weight:900}
+.step h3{font:700 20px Outfit;margin-bottom:7px}
+.step p{color:#777b98;font-size:14px;line-height:1.7}
+
+.finder{margin:70px 7%;padding:60px 25px;border-radius:30px;background:linear-gradient(120deg,#625bfa,#a078ed);color:white;text-align:center}
+.finder h2{font:800 40px Outfit;margin-bottom:15px}
+.finder p{margin-bottom:25px;color:#e6e4ff}
+.finder button{background:#ffda85;color:#22254b;padding:15px 25px;border:0;border-radius:12px;font-weight:900}
+
+.faq{background:#fff7ed}
+.faq-list{max-width:750px;margin:auto}
+details{background:white;padding:22px;margin-bottom:13px;border-radius:15px}
+summary{cursor:pointer;font-weight:800}
+details p{color:#777b98;line-height:1.7;padding-top:15px;font-size:14px}
+
+footer{background:#20234b;color:white;padding:55px 7% 25px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer p{color:#b8c0df;font-size:13px;line-height:1.8;margin-top:12px}
+footer a{color:#e4e6ff}
+.copyright{border-top:1px solid #ffffff25;margin-top:35px;padding-top:20px;color:#b8c0df;font-size:12px}
+
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;text-align:center}
+.hero p{margin:0 auto 30px}
+.country-grid{grid-template-columns:repeat(2,1fr)}
+.scholarship-grid{grid-template-columns:repeat(2,1fr)}
+.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;background:white;padding:25px;flex-direction:column}
+.nav-links.show{display:flex}
+.menu{display:block}
+}
+@media(max-width:550px){
+.stats{grid-template-columns:repeat(2,1fr);gap:25px}
+.country-grid,.scholarship-grid{grid-template-columns:1fr}
+.circle{width:230px;height:230px;font-size:95px}
+.heading h2{font-size:31px}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#" class="logo">nomad<span>path.</span></a>
+<button class="menu" onclick="toggleMenu()">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="#universities">Universities</a>
+<a href="#scholarships">Scholarships</a>
+<a href="#roadmap">Application guide</a>
+<a href="#faq">FAQ</a>
+<a href="#finder" class="nav-btn">Get started ↗</a>
+</div>
+</nav>
+
+<header class="hero">
+<div>
+<div class="tag">🇲🇳 MADE FOR MONGOLIAN STUDENTS</div>
+<h1>Your future is <span>worldwide.</span></h1>
+<p>Your dream university is waiting! Discover universities abroad, explore scholarships and take your first step toward an international education.</p>
+<a href="#universities" class="btn">Explore universities →</a>
+<a href="#roadmap" class="btn btn-light">Learn more</a>
+</div>
+<div class="art">
+<div class="circle">🎓</div>
+<div class="float one">✈️ Your journey starts here!</div>
+<div class="float two">🌍 Dream big!</div>
+</div>
+</header>
+
+<div class="stats">
+<div class="stat"><h2>8+</h2><p>Destinations</p></div>
+<div class="stat"><h2>100s</h2><p>Universities</p></div>
+<div class="stat"><h2>∞</h2><p>Opportunities</p></div>
+<div class="stat"><h2>1</h2><p>Bright future</p></div>
+</div>
+
+<section class="countries" id="universities">
+<div class="heading">
+<div class="tag">EXPLORE THE WORLD</div>
+<h2>Where will you study?</h2>
+<p>Choose your destination and explore educational opportunities around the world.</p>
+</div>
+<div class="country-grid">
+<a class="country c1" href="https://www.ucas.com/" target="_blank"><div class="emoji">🇬🇧</div><h3>United Kingdom</h3><p>Prestigious universities and world-class education.</p></a>
+<a class="country c2" href="https://educationusa.state.gov/" target="_blank"><div class="emoji">🇺🇸</div><h3>United States</h3><p>Flexible degrees and exciting campus life.</p></a>
+<a class="country c3" href="https://www.educanada.ca/" target="_blank"><div class="emoji">🇨🇦</div><h3>Canada</h3><p>Excellent education and welcoming communities.</p></a>
+<a class="country c4" href="https://www.studyaustralia.gov.au/" target="_blank"><div class="emoji">🇦🇺</div><h3>Australia</h3><p>Innovative learning and global opportunities.</p></a>
+<a class="country c5" href="https://www.studyinjapan.go.jp/" target="_blank"><div class="emoji">🇯🇵</div><h3>Japan</h3><p>Technology, culture and innovation.</p></a>
+<a class="country c6" href="https://www.studyinkorea.go.kr/" target="_blank"><div class="emoji">🇰🇷</div><h3>South Korea</h3><p>Modern education and scholarships.</p></a>
+<a class="country c7" href="https://education.ec.europa.eu/" target="_blank"><div class="emoji">🇪🇺</div><h3>Europe</h3><p>Explore diverse cultures and academic programs.</p></a>
+<a class="country c8" href="https://www.studyinturkiye.gov.tr/" target="_blank"><div class="emoji">🇹🇷</div><h3>Türkiye</h3><p>Discover international universities and programs.</p></a>
+</div>
+</section>
+
+<section class="scholarships" id="scholarships">
+<div class="heading">
+<div class="tag">FUND YOUR FUTURE</div>
+<h2>Scholarships for your dreams ✨</h2>
+<p>Explore scholarship programs and financial support for international students.</p>
+</div>
+<div class="scholarship-grid">
+<div class="scholarship"><div class="emoji">🇰🇷</div><h3>Global Korea Scholarship</h3><p>Government scholarship opportunities for eligible international students.</p><a href="https://www.studyinkorea.go.kr/" target="_blank">Explore GKS →</a></div>
+<div class="scholarship"><div class="emoji">🇯🇵</div><h3>MEXT Scholarship</h3><p>Japanese government scholarships for international students.</p><a href="https://www.studyinjapan.go.jp/" target="_blank">Explore MEXT →</a></div>
+<div class="scholarship"><div class="emoji">🇪🇺</div><h3>Erasmus Mundus</h3><p>Scholarships for eligible international joint master's programs.</p><a href="https://erasmus-plus.ec.europa.eu/" target="_blank">Explore Erasmus →</a></div>
+<div class="scholarship"><div class="emoji">🇬🇧</div><h3>Chevening</h3><p>Scholarships for eligible students pursuing master's degrees in the UK.</p><a href="https://www.chevening.org/" target="_blank">Explore Chevening →</a></div>
+<div class="scholarship"><div class="emoji">🇦🇺</div><h3>Australia Awards</h3><p>Scholarships for applicants from participating countries.</p><a href="https://www.dfat.gov.au/people-to-people/australia-awards" target="_blank">Explore awards →</a></div>
+<div class="scholarship"><div class="emoji">🎓</div><h3>University Scholarships</h3><p>Find merit-based and need-based financial support from universities.</p><a href="https://www.commonapp.org/" target="_blank">Start exploring →</a></div>
+</div>
+</section>
+
+<section class="roadmap" id="roadmap">
+<div class="heading">
+<div class="tag">YOUR JOURNEY</div>
+<h2>6 steps to studying abroad 🌍</h2>
+<p>Make your international education dream a reality.</p>
+</div>
+<div class="steps">
+<div class="step"><div class="number">01</div><div><h3>Discover your interests</h3><p>Choose your major, preferred countries and academic goals.</p></div></div>
+<div class="step"><div class="number">02</div><div><h3>Research universities</h3><p>Compare programs, tuition fees and admission requirements.</p></div></div>
+<div class="step"><div class="number">03</div><div><h3>Prepare documents</h3><p>Prepare transcripts, recommendation letters and personal statements.</p></div></div>
+<div class="step"><div class="number">04</div><div><h3>Prepare for language exams</h3><p>Check whether IELTS, TOEFL or another language qualification is required.</p></div></div>
+<div class="step"><div class="number">05</div><div><h3>Apply for scholarships</h3><p>Find funding opportunities and check application deadlines.</p></div></div>
+<div class="step"><div class="number">06</div><div><h3>Get ready to fly!</h3><p>Confirm admission, arrange your visa and prepare for student life.</p></div></div>
+</div>
+</section>
+
+<div class="finder" id="finder">
+<h2>Your future starts today 💜</h2>
+<p>There are thousands of opportunities waiting for you.</p>
+<button onclick="document.getElementById('universities').scrollIntoView({behavior:'smooth'})">Find your destination →</button>
+</div>
+
+<section class="faq" id="faq">
+<div class="heading">
+<div class="tag">HELP CENTER</div>
+<h2>Frequently asked questions</h2>
+<p>Everything you need to know before applying.</p>
+</div>
+<div class="faq-list">
+<details><summary>Can Mongolian students get scholarships?</summary><p>Yes! Mongolian students can apply for eligible government, university and private scholarships. Always check country eligibility.</p></details>
+<details><summary>Do I need IELTS?</summary><p>Many English-taught programs require IELTS, TOEFL or another accepted proof of English proficiency. Requirements vary.</p></details>
+<details><summary>When should I start applying?</summary><p>Ideally, begin researching 12–18 months before your intended enrollment date.</p></details>
+<details><summary>Can I apply without SAT?</summary><p>Yes, some universities have test-optional admissions. Check the requirements of each university.</p></details>
+<details><summary>What documents do I need?</summary><p>Common documents include transcripts, graduation certificates, passport, recommendation letters and personal statements.</p></details>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div><div class="logo" style="color:white">nomad<span>path.</span></div><p>Helping Mongolian students discover opportunities around the world.</p></div>
+<div><h3>Explore</h3><p><a href="#universities">Universities</a></p><p><a href="#scholarships">Scholarships</a></p><p><a href="#roadmap">Application guide</a></p></div>
+<div><h3>Resources</h3><p><a href="#faq">FAQ</a></p><p><a href="https://educationusa.state.gov/">Study abroad resources</a></p></div>
+</div>
+<div class="copyright">© 2026 NomadPath. Made with 💜 for Mongolian students.</div>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById('navLinks').classList.toggle('show');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+link.addEventListener('click',()=>{
+document.getElementById('navLinks').classList.remove('show');
+});
+});
+</script>
+
+</body>
+</html>
